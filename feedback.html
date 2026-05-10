@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Feedback</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a5a40;
+            --secondary-color: #588157;
+            --accent-color: #a3b18a;
+            --light-color: #dad7cd;
+            --dark-color: #344e41;
+            --navbar-color: #889474;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background-color: var(--navbar-color);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: #889474;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link {
+            color: white;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--light-color);
+            transform: translateY(-2px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(58, 90, 64, 0.7), rgba(58, 90, 64, 0.7)), 
+                        url('https://images.unsplash.com/photo-1476231682828-37e571bc172f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            transition: all 0.5s ease;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent-color);
+            bottom: -10px;
+            left: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title:hover:after {
+            width: 100%;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .feature-card:hover .feature-img {
+            transform: scale(1.05);
+        }
+        
+        .feature-content {
+            padding: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+          
+        .f-widh {
+           
+            width: 100%;
+        }
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                padding: 0 20px;
+            }
+        }
+    
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+           width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f9f5;
+            color: #333;
+        }
+        
+        h1 {
+            color: #2c7a4a;
+            text-align: center;
+        }
+        
+        .form-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c7a4a;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: #2c7a4a;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #1e5631;
+        }
+        
+        .confirmation {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .ai-response {
+            background-color: #e8f4ea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .ai-response h2 {
+            color: #2c7a4a;
+            margin-top: 0;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        
+        .author {
+            text-align: right;
+            font-weight: bold;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #2c7a4a;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .submitted-data {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submitted-data h2 {
+            color: #2c7a4a;
+            margin-top: 0;
+        }
+        
+        .regenerate-btn {
+            background-color: #4a7a2c;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Ecomind</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                  
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="service.html">Service</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Form</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="chatbot.html">Chatbot</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <br>
+    <br>
+    <br>
+    <br>
+
+    
+    <h1>Wellness Feedback</h1>
+    
+    <div class="form-container">
+        <form id="wellnessForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="mood">Current Mood:</label>
+                <select id="mood" name="mood" required>
+                    <option value="">Select your mood</option>
+                    <option value="Happy">Happy</option>
+                    <option value="Sad">Sad</option>
+                    <option value="Calm">Calm</option>
+                    <option value="Stressed">Stressed</option>
+                    <option value="Energetic">Energetic</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="comments">Comments:</label>
+                <textarea id="comments" name="comments" required></textarea>
+            </div>
+            
+            <button type="submit">Submit Feedback</button>
+            
+            <div id="confirmation" class="confirmation">
+                Thank you for your feedback! We've saved your response and generated some personalized wellness advice below.
+            </div>
+        </form>
+    </div>
+    
+    <div id="aiResponse" class="ai-response" style="display: none;">
+        <h2>Your AI Nature Companion</h2>
+        <div id="quoteContainer">
+            <p class="quote" id="quoteText"></p>
+            <p class="author" id="quoteAuthor"></p>
+        </div>
+        <div id="adviceContainer">
+            <p id="adviceText"></p>
+        </div>
+        <button id="regenerateBtn" class="regenerate-btn">Get New Inspiration</button>
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Generating your nature-inspired advice...</p>
+        </div>
+    </div>
+    
+    <div id="submittedData" class="submitted-data" style="display: none;">
+        <h2>Your Submitted Data</h2>
+        <pre id="dataDisplay"></pre>
+    </div>
+    
+<br>
+<br>
+<br>
+<br>
+
+
+  <footer>
+        <div class="container" >
+            <div class="row"style="width: 100%;">
+                <div class="col-md-4 mb-4">
+                    <h3>Ecomind</h3>
+                    <p>Your portal to nature-based healing and personal transformation.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#">Home</a>
+                        <a href="#">Programs</a>
+                        <a href="#">About Us</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Connect With Us</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4" style="background-color: rgba(255,255,255,0.1);">
+            <div class="text-center pt-3">
+                <p>&copy; 2025 Ecomind. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('wellnessForm');
+            const confirmation = document.getElementById('confirmation');
+            const aiResponse = document.getElementById('aiResponse');
+            const submittedData = document.getElementById('submittedData');
+            const dataDisplay = document.getElementById('dataDisplay');
+            const regenerateBtn = document.getElementById('regenerateBtn');
+            const loading = document.getElementById('loading');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    mood: document.getElementById('mood').value,
+                    comments: document.getElementById('comments').value,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Convert to JSON
+                const jsonData = JSON.stringify(formData);
+                
+                // Save to localStorage
+                localStorage.setItem('wellnessFeedback', jsonData);
+                
+                // Show confirmation
+                confirmation.style.display = 'block';
+                
+                // Show AI response section
+                aiResponse.style.display = 'block';
+                
+                // Show submitted data
+                submittedData.style.display = 'block';
+                dataDisplay.textContent = jsonData;
+                
+                // Fetch AI response based on mood
+                fetchAIResponse(formData.mood);
+                
+                // Reset form
+                form.reset();
+            });
+            
+            regenerateBtn.addEventListener('click', function() {
+                const mood = document.getElementById('mood').value || 
+                              JSON.parse(localStorage.getItem('wellnessFeedback')).mood;
+                fetchAIResponse(mood);
+            });
+            
+            function fetchAIResponse(mood) {
+                loading.style.display = 'block';
+                document.getElementById('quoteContainer').style.display = 'none';
+                document.getElementById('adviceContainer').style.display = 'none';
+                
+                // Using ZenQuotes API for inspirational quotes
+                fetch('https://zenquotes.io/api/random')
+                    .then(response => response.json())
+                    .then(data => {
+                        const quote = data[0].q;
+                        const author = data[0].a;
+                        
+                        document.getElementById('quoteText').textContent = quote;
+                        document.getElementById('quoteAuthor').textContent = `— ${author}`;
+                        
+                        // Generate custom advice based on mood
+                        const advice = generateAdvice(mood);
+                        document.getElementById('adviceText').textContent = advice;
+                        
+                        loading.style.display = 'none';
+                        document.getElementById('quoteContainer').style.display = 'block';
+                        document.getElementById('adviceContainer').style.display = 'block';
+                    })
+                    .catch(error => {
+                        console.error('Error fetching quote:', error);
+                        loading.style.display = 'none';
+                        
+                        // Fallback quote
+                        document.getElementById('quoteText').textContent = 
+                            "In nature, nothing is perfect and everything is perfect.";
+                        document.getElementById('quoteAuthor').textContent = "— Alice Walker";
+                        
+                        const advice = generateAdvice(mood);
+                        document.getElementById('adviceText').textContent = advice;
+                        
+                        document.getElementById('quoteContainer').style.display = 'block';
+                        document.getElementById('adviceContainer').style.display = 'block';
+                    });
+            }
+            
+            function generateAdvice(mood) {
+                const adviceMap = {
+                    'Happy': "Your joyful energy is contagious! Consider spending time in a sunny meadow or by a babbling brook to amplify your happiness. Nature reflects your inner sunshine today.",
+                    'Sad': "The trees stand with you in solidarity. Try sitting under a large tree or near water - nature has a gentle way of holding space for our sadness and helping us heal.",
+                    'Calm': "Your peaceful state aligns beautifully with nature's rhythms. A slow walk through a forest or along a beach would complement your calm demeanor perfectly.",
+                    'Stressed': "Nature offers you respite. Try the 5-5-5 grounding technique: Find 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste in your natural surroundings.",
+                    'Energetic': "Channel your vibrant energy into movement! Consider a hike with varied terrain or a swim in natural waters to match your lively spirit."
+                };
+                
+                return adviceMap[mood] || "Whatever your mood, nature meets you where you are. Step outside and breathe deeply - the earth has its own wisdom to share with you today.";
+            }
+            
+            // Check for existing data on page load
+            const savedData = localStorage.getItem('wellnessFeedback');
+            if (savedData) {
+                submittedData.style.display = 'block';
+                dataDisplay.textContent = savedData;
+            }
+        });
+    </script>
+</body>
+</html>
